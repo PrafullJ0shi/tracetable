@@ -128,6 +128,7 @@
     var d = params.get("demo");
     if (d === "wrong") { fill(+params.get("at") || 2); check(); }
     if (d === "right") { fill(); check(); }
+    var sc = params.get("scroll"); if (sc && $(sc)) setTimeout(function () { $(sc).scrollIntoView(); }, 50);
     if (d === "partial") { fill(); document.querySelectorAll("#tt input").forEach(function (i) { if (+i.dataset.r > 3) i.value = ""; }); mark(3); }
   }).catch(function () { $("feedback").textContent = "Could not load the program bank. Reload the page once while online."; });
 

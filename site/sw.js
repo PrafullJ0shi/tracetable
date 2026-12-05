@@ -1,4 +1,4 @@
-var CACHE = "tracetable-v1";
+var CACHE = "tracetable-v2";
 var FILES = ["./", "index.html", "style.css", "app.js", "bank.json", "icon.svg", "manifest.webmanifest",
   "fonts/fraunces-latin-600-normal.woff2", "fonts/jetbrains-mono-latin-400-normal.woff2", "fonts/jetbrains-mono-latin-700-normal.woff2"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); })); });
