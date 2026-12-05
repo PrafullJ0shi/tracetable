@@ -67,10 +67,11 @@
   function expected(r, v) { return v === "@print" ? cur.exp[r].print : (cur.exp[r].vars[v] || ""); }
 
   function fill(wrongFrom) {
+    var used = false;
     $("tt").querySelectorAll("input").forEach(function (inp) {
       var r = +inp.dataset.r, v = inp.dataset.v, e = expected(r, v);
-      if (wrongFrom !== undefined && r === wrongFrom && v !== "@print" && e !== "" && !inp.dataset.done) {
-        inp.dataset.done = 1; inp.value = String(+e - 2);
+      if (wrongFrom !== undefined && r === wrongFrom && v !== "@print" && e !== "" && !used) {
+        used = true; inp.value = String(+e - 2);
       } else inp.value = e;
     });
   }
