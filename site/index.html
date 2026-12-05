@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tracetable: practise dry-running code with trace tables</title>
+<meta name="description" content="Free practice for 'trace the code' exam questions. Fill in the trace table for a fresh Python program, then get the first wrong step explained. Works offline, no login.">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16140F" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#table-region">Skip to the trace table</a>
+<header>
+  <h1>tracetable</h1>
+  <p>Read the program. Fill in the value of every variable after each step, and what gets printed. Then check: the first wrong step is explained.</p>
+</header>
+<main>
+  <section aria-labelledby="controls-h">
+    <h2 id="controls-h">Program</h2>
+    <fieldset class="levels">
+      <legend>Level</legend>
+      <label><input type="radio" name="level" value="1" checked> 1 Straight-line</label>
+      <label><input type="radio" name="level" value="2"> 2 Loops and if</label>
+      <label><input type="radio" name="level" value="3"> 3 While loops</label>
+    </fieldset>
+    <p class="meta"><span id="pid"></span> <span id="solved" aria-live="off"></span></p>
+    <ol id="code" class="code" aria-label="Program source, numbered lines"></ol>
+  </section>
+  <section aria-labelledby="table-h" id="table-region" tabindex="-1">
+    <h2 id="table-h">Trace table</h2>
+    <p class="hint">One row per executed step. A loop header is a step each time it sets the loop variable. Leave a cell empty if the variable does not exist yet. Write the value <em>after</em> the step runs.</p>
+    <form id="tt" novalidate>
+      <div class="scroll" role="group" aria-label="Trace table, scrolls sideways on small screens" tabindex="0">
+        <table id="table"></table>
+      </div>
+      <div class="actions">
+        <button type="submit" class="primary">Check</button>
+        <button type="button" id="reveal">Show answer</button>
+        <button type="button" id="next">New program</button>
+      </div>
+    </form>
+    <p id="feedback" role="status" aria-live="polite"></p>
+  </section>
+</main>
+<footer>
+  <p>Programs come from a generator whose traces are tested against real CPython. After the first visit this page works without a connection. <a href="https://github.com/PrafullJ0shi/tracetable">Source and docs</a>.</p>
+</footer>
+<noscript><p>This page needs JavaScript to build the practice table.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>
