@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tracetable"
+version = "0.1.0"
+description = "Generate short Python programs with verified trace tables for dry-run practice."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Prafull Joshi" }]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+tracetable = "tracetable.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
