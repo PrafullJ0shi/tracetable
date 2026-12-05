@@ -32,7 +32,7 @@ Fixed 4px-based scale: 4 / 8 / 16 / 24 / 48. No other values. Max content width 
 ## Components
 - Code block: numbered lines, current line marked with an accent left rule and a `>` glyph.
 - Trace table: real `<table>` with `<th scope>`; one row per executed step; every cell is a labelled `<input>`.
-- Feedback: a plain paragraph beginning with the step number. Wrong cells: accent 2px outline plus `✗`-free text marker "wrong" in the cell label.
+- Feedback: a plain paragraph beginning with the step number. Wrong cells: accent 2px outline plus the word "wrong" in the cell label and in the feedback text.
 - Buttons: 1px ink border, no radius beyond 0, accent fill only for the primary action.
 
 ## Interaction and accessibility
